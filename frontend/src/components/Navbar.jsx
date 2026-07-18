@@ -1,9 +1,10 @@
+import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import "./Navbar.css"
 
 export default function Navbar() {
   const location = useLocation()
-  
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const links = [
     { path: "/",           label: "Home"       },
@@ -19,7 +20,7 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link to="/" className="nav-brand">
+      <Link to="/" className="nav-brand" onClick={() => setMenuOpen(false)}>
         <div className="nav-logo">
           <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
             <defs>
@@ -27,94 +28,47 @@ export default function Navbar() {
                 <stop offset="0%" stopColor="#7c3aed" />
                 <stop offset="100%" stopColor="#0d0025" />
               </radialGradient>
-
               <clipPath id="scNB">
                 <circle cx="50" cy="50" r="22" />
               </clipPath>
             </defs>
-
-            <path
-              d="M8,50 Q29,18 50,15 Q71,18 92,50 Q71,82 50,85 Q29,82 8,50 Z"
-              fill="#ddd5f0"
-            />
-
+            <path d="M8,50 Q29,18 50,15 Q71,18 92,50 Q71,82 50,85 Q29,82 8,50 Z" fill="#ddd5f0" />
             <circle cx="50" cy="50" r="22" fill="url(#irisNB)" />
-            <circle
-              cx="50"
-              cy="50"
-              r="22"
-              fill="none"
-              stroke="#a855f7"
-              strokeWidth="1.5"
-            />
-
-            <circle
-              cx="43"
-              cy="45"
-              r="10"
-              fill="#6d28d9"
-              opacity="0.5"
-              clipPath="url(#scNB)"
-            />
-
+            <circle cx="50" cy="50" r="22" fill="none" stroke="#a855f7" strokeWidth="1.5" />
+            <circle cx="43" cy="45" r="10" fill="#6d28d9" opacity="0.5" clipPath="url(#scNB)" />
             <circle cx="50" cy="50" r="9" fill="#04000f" />
-
-            <ellipse
-              cx="55"
-              cy="44"
-              rx="4"
-              ry="3"
-              fill="white"
-              opacity="0.9"
-              transform="rotate(-20 55 44)"
-            />
-
-            <path
-              d="M8,50 Q29,18 50,15 Q71,18 92,50"
-              fill="none"
-              stroke="#2d1060"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-
-            <line
-              x1="50"
-              y1="16"
-              x2="50"
-              y2="5"
-              stroke="#2d1060"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-
-            <path
-              d="M8,50 Q29,82 50,85 Q71,82 92,50"
-              fill="none"
-              stroke="#3b1875"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
+            <ellipse cx="55" cy="44" rx="4" ry="3" fill="white" opacity="0.9" transform="rotate(-20 55 44)" />
+            <path d="M8,50 Q29,18 50,15 Q71,18 92,50" fill="none" stroke="#2d1060" strokeWidth="3" strokeLinecap="round" />
+            <line x1="50" y1="16" x2="50" y2="5" stroke="#2d1060" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M8,50 Q29,82 50,85 Q71,82 92,50" fill="none" stroke="#3b1875" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </div>
-
         <span>
           Aura<span className="nav-accent">Check</span>
         </span>
       </Link>
 
-      <div className="nav-links">
+      <button
+        className="nav-hamburger"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div className={`nav-links ${menuOpen ? "open" : ""}`}>
         {links.map((l) => (
           <Link
             key={l.path}
             to={l.path}
-            className={`nav-link ${
-              location.pathname === l.path ? "active" : ""
-            }`}
+            className={`nav-link ${location.pathname === l.path ? "active" : ""}`}
+            onClick={() => setMenuOpen(false)}
           >
             {l.label}
           </Link>
         ))}
-        
       </div>
     </nav>
   )

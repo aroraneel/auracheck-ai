@@ -432,3 +432,39 @@
   text-transform: uppercase;
   margin-top: -6px;
 }
+
+@media (max-width: 900px) {
+  .info-layout {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .info-center {
+    order: -1;
+  }
+
+  .info-title {
+    font-size: 2.2rem;
+  }
+
+  .info-left, .info-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-title {
+    font-size: 1.8rem;
+  }
+
+  .info-cta {
+    width: 100%;
+    padding: 14px 20px;
+  }
+
+  .info-stats {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

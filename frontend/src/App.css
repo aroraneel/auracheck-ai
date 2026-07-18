@@ -1033,3 +1033,20 @@ body {
   background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(236,72,153,0.3));
   transform: translateY(-2px);
 }
+
+@media (max-width: 768px) {
+  .app {
+    padding: 16px 16px 32px;
+  }
+
+  .orb1, .orb2, .orb3 {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  h1, .hero-title {
+    font-size: clamp(2rem, 12vw, 3rem) !important;
+    line-height: 1.1;
+  }
+}
