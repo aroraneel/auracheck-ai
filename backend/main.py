@@ -4,10 +4,30 @@ import shutil
 import os
 import uuid
 import httpx
+import urllib.request
 from dotenv import load_dotenv
 from src.app.predictor import FacePredictor
 
 load_dotenv()
+
+def download_model():
+    path = "models/saved/facecheck_model.keras"
+    if not os.path.exists(path):
+        os.makedirs("models/saved", exist_ok=True)
+        url = os.getenv("MODEL_URL", "")
+        if url:
+            print("Downloading model from cloud...")
+            try:
+                import gdown
+                gdown.download(url, path, quiet=False, fuzzy=True)
+            except Exception as e:
+                print(f"gdown failed: {e}, trying urllib...")
+                urllib.request.urlretrieve(url, path)
+            print("Model ready!")
+        else:
+            print("WARNING: MODEL_URL not set!")
+
+download_model()
 
 app = FastAPI(title="AuraCheck AI API")
 
