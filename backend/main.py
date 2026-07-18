@@ -35,7 +35,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://auracheck-ai.vercel.app"
+        "https://auracheck-ai-eta.vercel.app",
     ],
     allow_methods=["*"],
     allow_headers=["*"],
