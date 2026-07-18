@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.splash-intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #0d0025 0%, #000 70%);
+}
+
+/* Logo */
+.intro-logo {
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 0 40px rgba(168,85,247,0.6));
+}
+
+.intro-logo.visible {
+  opacity: 1;
+  transform: scale(1);
+  animation: logoPulseIntro 3s ease-in-out infinite 1s;
+}
+
+@keyframes logoPulseIntro {
+  0%, 100% { filter: drop-shadow(0 0 40px rgba(168,85,247,0.6)); }
+  50%       { filter: drop-shadow(0 0 70px rgba(168,85,247,0.9)) drop-shadow(0 0 120px rgba(236,72,153,0.4)); }
+}
+
+/* Hint text */
+.intro-hint {
+  position: relative;
+  z-index: 10;
+  margin-top: 40px;
+  color: rgba(255,255,255,0.25);
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  opacity: 0;
+  transition: opacity 0.8s ease 1.5s;
+  animation: none;
+}
+
+.intro-hint.visible {
+  opacity: 1;
+  animation: blinkHint 2s ease-in-out infinite 2s;
+}
+
+@keyframes blinkHint {
+  0%, 100% { opacity: 0.25; }
+  50%       { opacity: 0.6; }
+}
+
+/* Explosion */
+.splash-intro.exploding .intro-logo {
+  animation: explodeEye 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards !important;
+}
+
+@keyframes explodeEye {
+  0%   { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 40px rgba(168,85,247,0.6)); }
+  30%  { transform: scale(1.5); opacity: 1; filter: drop-shadow(0 0 120px rgba(168,85,247,1)) drop-shadow(0 0 200px rgba(236,72,153,0.8)); }
+  70%  { transform: scale(0.3); opacity: 0.5; }
+  100% { transform: scale(8); opacity: 0; }
+}
+
+.splash-intro.exploding .intro-hint {
+  animation: fadeOutHint 0.4s ease forwards !important;
+}
+
+@keyframes fadeOutHint {
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+.splash-intro.exploding::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 999;
+  animation: flashWhite 0.8s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes flashWhite {
+  0%   { opacity: 0; }
+  25%  { opacity: 0.9; }
+  100% { opacity: 0; }
+}

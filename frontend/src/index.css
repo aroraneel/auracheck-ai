@@ -1,0 +1,39 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f4ff;
+  min-height: 100vh;
+}
+
+.theme-light .app,
+.theme-light .info-page,
+.theme-light .page {
+  background: linear-gradient(-45deg, #f0f4ff, #e8f0fe, #f5f0ff, #f0f4ff) !important;
+}
+
+.theme-light .card,
+.theme-light .info-card,
+.theme-light .legal-section {
+  background: rgba(0,0,0,0.04) !important;
+  border-color: rgba(0,0,0,0.08) !important;
+}
+
+.theme-light .score-value,
+.theme-light .info-title { color: #1a0535 !important; }
+
+.theme-light h1, .theme-light h2, .theme-light h3 { color: #1a0535 !important; }
+.theme-light p  { color: rgba(0,0,0,0.6) !important; }
+
+.theme-toggle {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+  margin-left: 8px;
+}
+
+.theme-toggle:hover { background: rgba(255,255,255,0.2); }
